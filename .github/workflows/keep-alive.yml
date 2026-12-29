@@ -1,0 +1,29 @@
+name: Keep Scheduled Workflows Active
+
+# GitHub disables scheduled workflows after 60 days without repository activity.
+# This lightweight monthly workflow commits a tiny keep-alive file so the daily
+# stats / snake refreshes never silently stop.
+
+on:
+  schedule:
+    - cron: "41 4 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update keep-alive timestamp
+        run: |
+          date -u +"Last keep-alive: %Y-%m-%dT%H:%M:%SZ" > .github/keep-alive.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keep-alive.txt
+          git diff --cached --quiet || git commit -m "chore: keep scheduled workflows active [skip ci]"
+          git push

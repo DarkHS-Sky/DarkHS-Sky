@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 200" width="854" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="60%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+  </defs>
+  <rect width="854" height="200" fill="url(#bg)"/>
+  <g>
+    <path fill="url(#w1)" opacity="0.38" d="M0 145 Q 210 185 427 152 T 854 165 L854 200 L0 200 Z">
+      <animate attributeName="d" dur="16s" repeatCount="indefinite"
+        values="M0 145 Q 210 185 427 152 T 854 165 L854 200 L0 200 Z;M0 158 Q 210 138 427 168 T 854 140 L854 200 L0 200 Z;M0 145 Q 210 185 427 152 T 854 165 L854 200 L0 200 Z"/>
+    </path>
+    <path fill="url(#w2)" opacity="0.55" d="M0 168 Q 250 135 480 170 T 854 158 L854 200 L0 200 Z">
+      <animate attributeName="d" dur="11s" repeatCount="indefinite"
+        values="M0 168 Q 250 135 480 170 T 854 158 L854 200 L0 200 Z;M0 160 Q 250 185 480 158 T 854 174 L854 200 L0 200 Z;M0 168 Q 250 135 480 170 T 854 158 L854 200 L0 200 Z"/>
+    </path>
+  </g>
+  <text x="50%" y="39%" text-anchor="middle" dominant-baseline="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-size="50" font-weight="700" fill="#ffffff" letter-spacing="0.5">DarkHS-Sky</text>
+  <text x="50%" y="61%" text-anchor="middle" dominant-baseline="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-size="18" font-weight="500" fill="#ffedd5" opacity="0.92">Full-Stack Developer  ·  Builder of Practical Tools</text>
+</svg>

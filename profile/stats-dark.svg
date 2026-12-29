@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="236" viewBox="0 0 495 236" role="img">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 17px; font-weight: 700; fill: #f0f6fc; }
+      .sub { font-size: 11.5px; font-weight: 400; fill: #8b949e; }
+      .val { font-size: 25px; font-weight: 700; fill: #f0f6fc; }
+      .lbl { font-size: 13px; font-weight: 500; fill: #8b949e; }
+      .legend { font-size: 14px; font-weight: 500; fill: #f0f6fc; }
+      .pct { font-size: 14px; font-weight: 600; fill: #8b949e; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="494" height="235" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+<text x="22" y="32" class="sans title">GitHub Stats · 概览</text>
+<text x="473" y="32" text-anchor="end" class="sans sub">含私有仓库贡献 · 每日自动更新</text>
+<line x1="20" y1="45" x2="475" y2="45" stroke="#30363d" stroke-width="1"/>
+<rect x="22.0" y="62" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(32.0,71) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text x="56.0" y="96" class="sans val">1,430</text>
+<text x="34.0" y="119" class="sans lbl">近一年总贡献</text>
+<rect x="172.3" y="62" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(182.33333333333334,71) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v7M12 15v7M2 12h7M15 12h7"/></g>
+<text x="206.3" y="96" class="sans val">1,132</text>
+<text x="184.3" y="119" class="sans lbl">累计代码提交</text>
+<rect x="322.7" y="62" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(332.6666666666667,71) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></g>
+<text x="356.7" y="96" class="sans val">181</text>
+<text x="334.7" y="119" class="sans lbl">近一年活跃天数</text>
+<rect x="22.0" y="142" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(32.0,151) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v5M8 20h8M10 18h4"/></g>
+<text x="56.0" y="176" class="sans val">22</text>
+<text x="34.0" y="199" class="sans lbl">最长连续天数</text>
+<rect x="172.3" y="142" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(182.33333333333334,151) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0C6 9 11 7 12 2z"/></g>
+<text x="206.3" y="176" class="sans val">19</text>
+<text x="184.3" y="199" class="sans lbl">连续活跃周数</text>
+<rect x="322.7" y="142" width="142.3" height="68" rx="8" fill="#161b22"/>
+<g transform="translate(332.6666666666667,151) scale(0.82)" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g>
+<text x="356.7" y="176" class="sans val">11 <tspan font-size="13" font-weight="500" fill="#8b949e">(10 私有)</tspan></text>
+<text x="334.7" y="199" class="sans lbl">独立项目仓库</text>
+</svg>

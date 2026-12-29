@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="236" viewBox="0 0 495 236" role="img">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 17px; font-weight: 700; fill: #1f2328; }
+      .sub { font-size: 11.5px; font-weight: 400; fill: #656d76; }
+      .val { font-size: 25px; font-weight: 700; fill: #1f2328; }
+      .lbl { font-size: 13px; font-weight: 500; fill: #656d76; }
+      .legend { font-size: 14px; font-weight: 500; fill: #1f2328; }
+      .pct { font-size: 14px; font-weight: 600; fill: #656d76; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="494" height="235" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+
+<text x="22" y="32" class="sans title">Most Used Languages · 主力语言</text>
+<text x="473" y="32" text-anchor="end" class="sans sub">按原创仓库代码量统计（含私有）</text>
+<line x1="20" y1="45" x2="475" y2="45" stroke="#d0d7de" stroke-width="1"/>
+<defs><clipPath id="barclipL"><rect x="22" y="62" width="451" height="16" rx="4"/></clipPath></defs>
+<g clip-path="url(#barclipL)">
+<rect x="22.00" y="62" width="289.80" height="16" fill="#257de0"/>
+<rect x="313.80" y="62" width="105.79" height="16" fill="#f47230"/>
+<rect x="421.59" y="62" width="42.20" height="16" fill="#00b894"/>
+<rect x="465.78" y="62" width="5.22" height="16" fill="#8c959f"/>
+</g>
+<rect x="24" y="101" width="11" height="11" rx="3" fill="#257de0"/>
+<text x="43" y="112" class="sans legend">TypeScript</text>
+<text x="230" y="112" text-anchor="end" class="sans pct">64.7%</text>
+<rect x="260" y="101" width="11" height="11" rx="3" fill="#f47230"/>
+<text x="279" y="112" class="sans legend">Go</text>
+<text x="466" y="112" text-anchor="end" class="sans pct">23.9%</text>
+<rect x="24" y="149" width="11" height="11" rx="3" fill="#00b894"/>
+<text x="43" y="160" class="sans legend">Python</text>
+<text x="230" y="160" text-anchor="end" class="sans pct">9.8%</text>
+<rect x="260" y="149" width="11" height="11" rx="3" fill="#8c959f"/>
+<text x="279" y="160" class="sans legend">Other</text>
+<text x="466" y="160" text-anchor="end" class="sans pct">1.6%</text>
+<text x="22" y="220" class="sans sub">基于全部 11 个非 Fork 原创仓库（含 10 个私有仓库）代码字节数汇总</text>
+</svg>

@@ -1,0 +1,84 @@
+name: Update Profile Cards
+
+on:
+  schedule:
+    # 03:23 Beijing time (UTC 19:23) daily — off-peak minute to avoid cron delays
+    - cron: "23 19 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-profile.yml"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check PROFILE_TOKEN status
+        id: token
+        env:
+          HAS_TOKEN: ${{ secrets.PROFILE_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" = "true" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::PROFILE_TOKEN is not set — keeping existing stats/lang cards untouched (snake still refreshes)."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Refresh snake into temp dir (guarded: keeps existing snake on any anomaly)
+        env:
+          # Prefer PROFILE_TOKEN if present so contribution levels match GitHub's own graph;
+          # GITHUB_TOKEN also renders private-contribution counts on your calendar.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p profile-new
+          npx --yes generate-snake-animation@3 \
+            --github_user="${{ github.repository_owner }}" \
+            --output="profile-new/snake-light.svg?palette=github-light" \
+            --output="profile-new/snake-dark.svg?palette=github-dark"
+          python3 scripts/verify_and_promote.py profile-new profile snake
+
+      - name: Refresh stats & language cards into temp dir (only when PROFILE_TOKEN exists)
+        if: steps.token.outputs.available == 'true'
+        env:
+          # Passed ONLY to our own stdlib Python script — never to npx or any third-party action.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+          PROFILE_TIMEZONE: Asia/Shanghai
+          PROFILE_OUT_DIR: profile-stats-new
+        run: python3 scripts/generate_profile.py
+
+      - name: Verify stats & language cards and promote (rejects data drops / expired tokens)
+        if: steps.token.outputs.available == 'true'
+        run: python3 scripts/verify_and_promote.py profile-stats-new profile stats
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg profile/stats.json
+          git diff --cached --quiet || git commit -m "chore(profile): refresh cards [skip ci]"
+          git push
