@@ -1,4 +1,4 @@
-name: Update Profile Cards
+name: "Update Profile Cards"
 
 on:
   schedule:
@@ -22,10 +22,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: "Checkout"
         uses: actions/checkout@v7
 
-      - name: Check PROFILE_TOKEN status
+      - name: "Check PROFILE_TOKEN status"
         id: token
         env:
           HAS_TOKEN: ${{ secrets.PROFILE_TOKEN != '' }}
@@ -37,17 +37,17 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up Python
+      - name: "Set up Python"
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Set up Node.js
+      - name: "Set up Node.js"
         uses: actions/setup-node@v7
         with:
           node-version: "24"
 
-      - name: Refresh snake into temp dir (guarded: keeps existing snake on any anomaly)
+      - name: "Refresh snake into temp dir (guarded: keeps existing snake on any anomaly)"
         env:
           # Prefer PROFILE_TOKEN if present so contribution levels match GitHub's own graph;
           # GITHUB_TOKEN also renders private-contribution counts on your calendar.
@@ -61,7 +61,7 @@ jobs:
             --output="profile-new/snake-dark.svg?palette=github-dark"
           python3 scripts/verify_and_promote.py profile-new profile snake
 
-      - name: Refresh stats & language cards into temp dir (only when PROFILE_TOKEN exists)
+      - name: "Refresh stats & language cards into temp dir (only when PROFILE_TOKEN exists)"
         if: steps.token.outputs.available == 'true'
         env:
           # Passed ONLY to our own stdlib Python script — never to npx or any third-party action.
@@ -71,11 +71,11 @@ jobs:
           PROFILE_OUT_DIR: profile-stats-new
         run: python3 scripts/generate_profile.py
 
-      - name: Verify stats & language cards and promote (rejects data drops / expired tokens)
+      - name: "Verify stats & language cards and promote (rejects data drops / expired tokens)"
         if: steps.token.outputs.available == 'true'
         run: python3 scripts/verify_and_promote.py profile-stats-new profile stats
 
-      - name: Commit and push if changed
+      - name: "Commit and push if changed"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
