@@ -17,20 +17,20 @@
 <line x1="20" y1="45" x2="475" y2="45" stroke="#d0d7de" stroke-width="1"/>
 <defs><clipPath id="barclipL"><rect x="22" y="62" width="451" height="16" rx="4"/></clipPath></defs>
 <g clip-path="url(#barclipL)">
-<rect x="22.00" y="62" width="289.80" height="16" fill="#257de0"/>
-<rect x="313.80" y="62" width="105.79" height="16" fill="#f47230"/>
-<rect x="421.59" y="62" width="42.20" height="16" fill="#00b894"/>
+<rect x="22.00" y="62" width="286.64" height="16" fill="#257de0"/>
+<rect x="310.64" y="62" width="109.85" height="16" fill="#f47230"/>
+<rect x="422.49" y="62" width="41.30" height="16" fill="#00b894"/>
 <rect x="465.78" y="62" width="5.22" height="16" fill="#8c959f"/>
 </g>
 <rect x="24" y="101" width="11" height="11" rx="3" fill="#257de0"/>
 <text x="43" y="112" class="sans legend">TypeScript</text>
-<text x="230" y="112" text-anchor="end" class="sans pct">64.7%</text>
+<text x="230" y="112" text-anchor="end" class="sans pct">64.0%</text>
 <rect x="260" y="101" width="11" height="11" rx="3" fill="#f47230"/>
 <text x="279" y="112" class="sans legend">Go</text>
-<text x="466" y="112" text-anchor="end" class="sans pct">23.9%</text>
+<text x="466" y="112" text-anchor="end" class="sans pct">24.8%</text>
 <rect x="24" y="149" width="11" height="11" rx="3" fill="#00b894"/>
 <text x="43" y="160" class="sans legend">Python</text>
-<text x="230" y="160" text-anchor="end" class="sans pct">9.8%</text>
+<text x="230" y="160" text-anchor="end" class="sans pct">9.6%</text>
 <rect x="260" y="149" width="11" height="11" rx="3" fill="#8c959f"/>
 <text x="279" y="160" class="sans legend">Other</text>
 <text x="466" y="160" text-anchor="end" class="sans pct">1.6%</text>
