@@ -1,10 +1,10 @@
 {
   "login": "DarkHS-Sky",
-  "year_contributions": 1452,
-  "total_commits": 1144,
-  "active_days": 182,
+  "year_contributions": 1460,
+  "total_commits": 1148,
+  "active_days": 184,
   "longest_streak": 22,
-  "cur_streak": 1,
+  "cur_streak": 3,
   "weekly_streak": 19,
   "nonfork_total": 11,
   "nonfork_public": 1,
@@ -14,18 +14,18 @@
   "langs": [
     {
       "name": "TypeScript",
-      "bytes": 30189330,
-      "pct": 64.0
+      "bytes": 31291676,
+      "pct": 64.8
     },
     {
       "name": "Go",
       "bytes": 11700296,
-      "pct": 24.8
+      "pct": 24.2
     },
     {
       "name": "Python",
-      "bytes": 4539071,
-      "pct": 9.6
+      "bytes": 4541441,
+      "pct": 9.4
     },
     {
       "name": "Other",
@@ -34,5 +34,5 @@
       "is_other": true
     }
   ],
-  "generated_at": "2026-12-30"
+  "generated_at": "2026-12-31"
 }
